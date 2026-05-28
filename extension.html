@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dečija Animacija - Srce</title>
+    <style>
+      /* Pozadina celog ekrana - nežno plava kao noćno nebo */
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Glavna animacija srca koje kuca */
+      .srce {
+        position: relative;
+        width: 100px;
+        height: 90px;
+        background-color: #ff4d6d;
+        animation: kucanje 1.2s infinite ease-in-out;
+        box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+      }
+
+      /* Pravljenje oblika srca pomoću CSS-a */
+      .srce::before,
+      .srce::after {
+        content: "";
+        position: absolute;
+        background-color: #ff4d6d;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+      }
+
+      .srce::before {
+        top: -50px;
+        left: 0;
+      }
+
+      .srce::after {
+        top: 0;
+        left: -50px;
+      }
+
+      /* Efekat kucanja (pulsiranja) */
+      @keyframes kucanje {
+        0% {
+          transform: rotate(45deg) scale(1);
+        }
+        25% {
+          transform: rotate(45deg) scale(1.15);
+        }
+        50% {
+          transform: rotate(45deg) scale(1);
+        }
+        75% {
+          transform: rotate(45deg) scale(1.2);
+        }
+        100% {
+          transform: rotate(45deg) scale(1);
+        }
+      }
+
+      /* Male svetlucave zvezdice u pozadini */
+      .zvezda {
+        position: absolute;
+        background-color: #fff;
+        clip-path: polygon(
+          50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%
+        );
+        animation: svetlucanje 2s infinite ease-in-out;
+      }
+
+      @keyframes svetlucanje {
+        0%,
+        100% {
+          transform: scale(0.3);
+          opacity: 0.2;
+        }
+        50% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Glavno srce -->
+    <div class="srce"></div>
+
+    <!-- Zvezdice raspoređene po ekranu sa različitim zakašnjenjem animacije -->
+    <div
+      class="zvezda"
+      style="
+        top: 20%;
+        left: 15%;
+        width: 20px;
+        height: 20px;
+        animation-delay: 0s;
+      "
+    ></div>
+    <div
+      class="zvezda"
+      style="
+        top: 15%;
+        left: 80%;
+        width: 25px;
+        height: 25px;
+        animation-delay: 0.5s;
+      "
+    ></div>
+    <div
+      class="zvezda"
+      style="
+        top: 70%;
+        left: 25%;
+        width: 15px;
+        height: 15px;
+        animation-delay: 1s;
+      "
+    ></div>
+    <div
+      class="zvezda"
+      style="
+        top: 75%;
+        left: 75%;
+        width: 22px;
+        height: 22px;
+        animation-delay: 0.3s;
+      "
+    ></div>
+    <div
+      class="zvezda"
+      style="
+        top: 40%;
+        left: 85%;
+        width: 18px;
+        height: 18px;
+        animation-delay: 0.7s;
+      "
+    ></div>
+  </body>
+</html>
